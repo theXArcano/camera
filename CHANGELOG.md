@@ -2,6 +2,13 @@
 
 Mudanças relevantes do Lentes. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.3.1] - 2026-12-05
+
+### Corrigido
+
+- O app agora se atualiza sozinho: quando há versão nova, ele recarrega uma vez ao abrir e avisa "Atualizado para a versão X". Antes era preciso fechar e abrir duas vezes.
+- O número da versão aparece no Diagnóstico.
+
 ## [1.3.0] - 2026-12-05
 
 ### Adicionado

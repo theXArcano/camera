@@ -22,6 +22,11 @@ test('a lista do modo offline não aponta para arquivos que não existem', () =>
   }
 });
 
+test('sw.js usa a mesma versão do app', () => {
+  const version = readFileSync(join(root, 'js', 'version.js'), 'utf8').match(/'([\d.]+)'/)[1];
+  assert.match(sw, new RegExp(`VERSION = 'lentes-${version.replace(/\./g, '\\.')}'`));
+});
+
 test('index.html referencia os arquivos que existem', () => {
   const html = readFileSync(join(root, 'index.html'), 'utf8');
   for (const [, ref] of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) {

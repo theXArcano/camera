@@ -3,7 +3,7 @@
  * Ao mudar qualquer arquivo do app, aumente VERSION (o teste tests/unit/sw.test.js
  * confere se todo arquivo de js/ e css/ está na lista PRECACHE).
  */
-const VERSION = 'lentes-v7';
+const VERSION = 'lentes-1.3.1';
 const PRECACHE = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const PRECACHE = [
   './js/ui.js',
   './js/log.js',
   './js/prefs.js',
+  './js/version.js',
   './js/qr.js',
   './js/qr-parse.js',
   './js/qr-worker.js',

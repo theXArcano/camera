@@ -8,18 +8,44 @@ import { initQr, qrState } from './qr.js';
 import { requestPersistence } from './media-store.js';
 import { note, newestFirst } from './log.js';
 import { prefs } from './prefs.js';
-import { $, setStatus } from './ui.js';
+import { $, setStatus, toast } from './ui.js';
+import { APP_VERSION } from './version.js';
 
 const PHOTO_QUALITY = 0.95;
 let mode = 'foto';
 let timerTick = 0;
 
-/* ---------- modo offline ---------- */
+/* ---------- modo offline e atualização ---------- */
 if ('serviceWorker' in navigator) {
+  // O app abre primeiro a versão guardada no iPhone (para funcionar offline).
+  // Quando chega uma versão nova, recarrega uma vez sozinho para já usá-la.
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    if (isRecording()) {
+      toast('Versão nova pronta: feche e abra o app');
+      return;
+    }
+    sessionStorage.setItem('atualizado', '1');
+    location.reload();
+  });
   navigator.serviceWorker
     .register('sw.js')
-    .then(() => note('Modo offline pronto'))
+    .then((reg) => {
+      note('Modo offline pronto');
+      reg.update().catch(() => {});
+    })
     .catch((e) => note(`Offline indisponível: ${e.message}`));
+}
+try {
+  if (sessionStorage.getItem('atualizado')) {
+    sessionStorage.removeItem('atualizado');
+    setTimeout(() => toast(`Atualizado para a versão ${APP_VERSION}`), 600);
+  }
+} catch {
+  /* sem sessionStorage */
 }
 requestPersistence().then((ok) => note(`Armazenamento persistente: ${ok ? 'sim' : 'não'}`));
 
@@ -102,6 +128,7 @@ function showDiagnostics() {
   const mime = pickMime();
   const stats = galleryStats();
   const lines = [
+    `Lentes ${APP_VERSION}`,
     `Câmeras encontradas: ${camera.devices.length}`,
     ...camera.devices.map(
       (d) => ` • ${d.label || '(sem nome)'}${d.deviceId === camera.current ? '  ← em uso' : ''}`,
