@@ -28,7 +28,10 @@
     <div class="app">
       <header>
         <div class="st"><span class="dot" id="dot"></span><span id="status">Parada</span></div>
-        <button class="btn" id="diagBtn">Diagnóstico</button>
+        <div class="hbtns">
+          <button class="btn qrbtn" id="qrBtn" aria-pressed="true" aria-label="Leitura de QR code">QR</button>
+          <button class="btn" id="diagBtn">Diagnóstico</button>
+        </div>
       </header>
 
       <div class="view">
@@ -47,6 +50,8 @@
           hidden
           aria-label="Zoom"
         />
+        <svg class="qrbox" id="qrBox" aria-hidden="true"><polygon points="" /></svg>
+        <div class="qrcard" id="qrCard" role="status" aria-live="polite" hidden></div>
         <div class="flash" id="flash"></div>
         <div class="msg" id="msg">
           <b>Câmera por lente</b>

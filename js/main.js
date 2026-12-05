@@ -4,6 +4,7 @@
 import { camera, hooks, startCamera, openLensAt, reopen, setZoom, onVisible } from './camera.js';
 import { startRecording, stopRecording, isRecording, elapsedMs, releaseMic, pickMime } from './recorder.js';
 import { initGallery, keep, galleryStats } from './gallery.js';
+import { initQr, qrState } from './qr.js';
 import { requestPersistence } from './media-store.js';
 import { note, newestFirst } from './log.js';
 import { prefs } from './prefs.js';
@@ -111,6 +112,7 @@ function showDiagnostics() {
     `Gravação de vídeo: ${mime === null ? 'não suportada' : mime || 'formato padrão'}`,
     `Offline: ${navigator.serviceWorker && navigator.serviceWorker.controller ? 'ativo' : 'ainda não (abra uma vez com internet)'}`,
     `Na galeria: ${stats.total} (${stats.pending} ainda não salvos no Fotos)`,
+    `Leitura de QR: ${qrState().enabled ? 'ligada' : 'desligada'} (${qrState().engine})`,
     '',
     'Para o iPhone parar de pedir permissão:',
     ' Ajustes → Apps → Safari → Câmera → Permitir',
@@ -165,4 +167,5 @@ const savedQuality = prefs.get('qual');
 if (savedQuality && $('q').querySelector(`option[value="${savedQuality}"]`)) $('q').value = savedQuality;
 if (prefs.get('modo') === 'video') setMode('video');
 initGallery();
+initQr(camera.video, { pause: isRecording });
 startCamera();

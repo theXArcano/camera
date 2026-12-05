@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['node_modules/', 'playwright-report/', 'test-results/'] },
+  { ignores: ['node_modules/', 'playwright-report/', 'test-results/', 'js/vendor/'] },
   js.configs.recommended,
   {
     files: ['js/**/*.js'],
@@ -13,6 +13,10 @@ export default [
       'prefer-const': 'error',
       'no-var': 'error',
     },
+  },
+  {
+    files: ['js/qr-worker.js'],
+    languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: globals.worker },
   },
   {
     files: ['sw.js'],

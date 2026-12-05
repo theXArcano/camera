@@ -38,19 +38,20 @@ Apps que abrem **uma lente por vez**, com resolução e taxa de quadros mais bai
 
 ## O que o app faz
 
-| Recurso                | Descrição                                                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Lentes separadas       | Mostra um botão para cada câmera que o iOS reconhece (0,5x, 1x, teleobjetiva, frontal), para você testar uma de cada vez     |
-| Religa sozinho         | Quando o iPhone corta a câmera por temperatura, o app tenta de novo, esperando um pouco mais a cada tentativa                |
-| Detecta tela preta     | Avisa quando a lente está sem imagem e reabre a câmera depois de 12 segundos                                                 |
-| Foto                   | Na resolução máxima que a lente entregar (ex.: 4032×3024 na ultra-angular)                                                   |
-| Vídeo                  | Grava em MP4 com som. Se a câmera cair no meio, o trecho já gravado é salvo                                                  |
-| Salva sozinho          | Toda foto e vídeo fica guardado na galeria do app na hora, mesmo offline. Depois você manda tudo de uma vez para o app Fotos |
-| Seleção igual ao Fotos | Toque e segure para selecionar, arraste o dedo para marcar várias, e salve ou apague em lote                                 |
-| Zoom digital           | Atalhos 0,5x, 1x e 2x quando só a ultra-angular funciona                                                                     |
-| Qualidade              | Máxima, Média (1080p) ou Leve (720p). A Leve esquenta menos                                                                  |
-| Funciona offline       | Depois de adicionado à Tela de Início, abre sem internet                                                                     |
-| Diagnóstico            | Lista as câmeras que o iOS reconhece e registra cada corte, para você mostrar ao técnico                                     |
+| Recurso                | Descrição                                                                                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lentes separadas       | Mostra um botão para cada câmera que o iOS reconhece (0,5x, 1x, teleobjetiva, frontal), para você testar uma de cada vez                                                          |
+| Religa sozinho         | Quando o iPhone corta a câmera por temperatura, o app tenta de novo, esperando um pouco mais a cada tentativa                                                                     |
+| Detecta tela preta     | Avisa quando a lente está sem imagem e reabre a câmera depois de 12 segundos                                                                                                      |
+| Foto                   | Na resolução máxima que a lente entregar (ex.: 4032×3024 na ultra-angular)                                                                                                        |
+| Vídeo                  | Grava em MP4 com som. Se a câmera cair no meio, o trecho já gravado é salvo                                                                                                       |
+| Salva sozinho          | Toda foto e vídeo fica guardado na galeria do app na hora, mesmo offline. Depois você manda tudo de uma vez para o app Fotos                                                      |
+| Seleção igual ao Fotos | Toque e segure para selecionar, arraste o dedo para marcar várias, e salve ou apague em lote                                                                                      |
+| Leitura de QR code     | Enquanto a câmera vê um QR, mostra a moldura em volta e um cartão com o conteúdo: abrir link, copiar texto ou a senha do Wi-Fi. Funciona offline e pode ser desligada no botão QR |
+| Zoom digital           | Atalhos 0,5x, 1x e 2x quando só a ultra-angular funciona                                                                                                                          |
+| Qualidade              | Máxima, Média (1080p) ou Leve (720p). A Leve esquenta menos                                                                                                                       |
+| Funciona offline       | Depois de adicionado à Tela de Início, abre sem internet                                                                                                                          |
+| Diagnóstico            | Lista as câmeras que o iOS reconhece e registra cada corte, para você mostrar ao técnico                                                                                          |
 
 ---
 
@@ -142,6 +143,9 @@ PWA estática em módulos JavaScript nativos: sem build e sem dependências em p
 │   ├── media-store.js      IndexedDB
 │   ├── share.js            folha de compartilhar
 │   ├── lenses.js           regras puras sobre lentes e zoom
+│   ├── qr.js · qr-worker.js leitura de QR em tempo real
+│   ├── qr-parse.js         interpreta link, Wi-Fi, e-mail, telefone, contato
+│   ├── vendor/jsQR.js      decodificador de QR (Apache-2.0)
 │   ├── ui.js · log.js · prefs.js
 ├── sw.js                   modo offline
 ├── manifest.webmanifest    instalação na Tela de Início

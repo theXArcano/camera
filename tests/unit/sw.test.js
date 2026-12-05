@@ -9,11 +9,9 @@ const sw = readFileSync(join(root, 'sw.js'), 'utf8');
 const precache = [...sw.matchAll(/'\.\/([^']*)'/g)].map((m) => m[1]);
 
 test('todo arquivo do app está na lista do modo offline', () => {
-  const appFiles = [
-    ...readdirSync(join(root, 'js')).map((f) => `js/${f}`),
-    ...readdirSync(join(root, 'css')).map((f) => `css/${f}`),
-    ...readdirSync(join(root, 'icons')).map((f) => `icons/${f}`),
-  ];
+  const appFiles = ['js', 'css', 'icons']
+    .flatMap((dir) => readdirSync(join(root, dir), { recursive: true }).map((f) => `${dir}/${f}`))
+    .filter((f) => /\.(js|css|png)$/.test(f));
   const missing = appFiles.filter((f) => !precache.includes(f));
   assert.deepEqual(missing, [], `Adicione ao PRECACHE do sw.js: ${missing.join(', ')}`);
 });

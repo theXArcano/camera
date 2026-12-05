@@ -2,6 +2,19 @@
 
 Mudanças relevantes do Lentes. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.3.0] - 2026-12-05
+
+### Adicionado
+
+- Leitura de QR code em tempo real: moldura em volta do código e cartão com o conteúdo, com botões para abrir link, copiar texto e copiar a senha do Wi-Fi.
+- Botão QR no topo para ligar ou desligar a leitura. A escolha fica salva.
+- A leitura roda em segundo plano (Web Worker), em cerca de 3 quadros por segundo e numa cópia reduzida da imagem, para não esquentar o aparelho. Ela pausa durante a gravação de vídeo.
+- Por segurança, só links http e https viram botão de abrir.
+
+### Corrigido
+
+- As miniaturas da galeria apareciam achatadas no Safari. Agora são sempre quadradas.
+
 ## [1.2.0] - 2026-11-22
 
 ### Adicionado

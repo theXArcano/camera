@@ -387,11 +387,15 @@ label.tg {
   -webkit-touch-callout: none;
 }
 .cell {
+  /* Quadrado garantido: aspect-ratio em <button> dentro de grade com rolagem
+     é achatado pelo Safari, então a altura vem do padding (100% da largura). */
   position: relative;
-  aspect-ratio: 1;
+  display: block;
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
   background: #16161a center/cover;
   border: 0;
-  padding: 0;
   border-radius: 0;
   overflow: hidden;
   -webkit-touch-callout: none;
@@ -490,6 +494,8 @@ label.tg {
   color: #0a84ff;
 }
 .cell video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -537,4 +543,122 @@ label.tg {
   background: #111;
   border-radius: 8px;
   padding: 10px;
+}
+
+/* ---------- QR code ---------- */
+.hbtns {
+  display: flex;
+  gap: 8px;
+}
+.qrbtn {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+.qrbtn.on {
+  color: #111;
+  background: var(--acc);
+  border-color: var(--acc);
+}
+.qrbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.qrbox.on {
+  opacity: 1;
+}
+.qrbox polygon {
+  fill: rgba(255, 210, 63, 0.12);
+  stroke: var(--acc);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: all 0.15s linear;
+}
+.qrcard {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 44px;
+  z-index: 3;
+  background: rgba(22, 22, 26, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  animation: qrin 0.2s ease-out;
+}
+@keyframes qrin {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+.qrhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.qrhead small {
+  color: var(--acc);
+  font-size: 12px;
+  font-weight: 600;
+}
+.qrx {
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: 24px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  margin: -8px -8px -8px 0;
+}
+.qrbody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.qrbody b {
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qrbody span {
+  color: var(--dim);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qrbody .full {
+  color: var(--ink);
+  font-size: 14px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.qracts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.qracts .btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.qracts .btn.big {
+  flex: 1;
+  padding: 10px 16px;
+  min-height: 44px;
 }

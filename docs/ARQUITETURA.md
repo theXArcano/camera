@@ -4,23 +4,27 @@ O Lentes é um app web estático (PWA), sem build e sem dependências em produç
 
 ## Módulos
 
-| Arquivo                | Responsabilidade                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------- |
-| `index.html`           | Marcação da interface                                                                       |
-| `css/app.css`          | Estilos                                                                                     |
-| `js/main.js`           | Ponto de entrada: liga os módulos à interface, foto, modo foto/vídeo e diagnóstico          |
-| `js/camera.js`         | Abre a lente escolhida, religa após corte do iOS, detecta imagem preta e controla o zoom    |
-| `js/recorder.js`       | Gravação de vídeo com `MediaRecorder` (MP4 no iOS) e microfone                              |
-| `js/gallery.js`        | Galeria interna: salvamento automático, envio ao Fotos, visualizador e seleção              |
-| `js/selection.js`      | Gestos de seleção estilo app Fotos (segurar, arrastar, rolagem na borda)                    |
-| `js/media-store.js`    | Persistência das capturas no IndexedDB                                                      |
-| `js/share.js`          | Envio ao app Fotos pela folha de compartilhar                                               |
-| `js/lenses.js`         | Regras puras: nomes das lentes, ordem, atalhos de zoom, qualidades, espera entre tentativas |
-| `js/ui.js`             | Utilitários de interface: status, aviso, mensagem, confirmação                              |
-| `js/log.js`            | Registro exibido no Diagnóstico                                                             |
-| `js/prefs.js`          | Preferências no `localStorage`                                                              |
-| `sw.js`                | Service worker: guarda o app para uso offline                                               |
-| `manifest.webmanifest` | Instalação na Tela de Início                                                                |
+| Arquivo                | Responsabilidade                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| `index.html`           | Marcação da interface                                                                                    |
+| `css/app.css`          | Estilos                                                                                                  |
+| `js/main.js`           | Ponto de entrada: liga os módulos à interface, foto, modo foto/vídeo e diagnóstico                       |
+| `js/camera.js`         | Abre a lente escolhida, religa após corte do iOS, detecta imagem preta e controla o zoom                 |
+| `js/recorder.js`       | Gravação de vídeo com `MediaRecorder` (MP4 no iOS) e microfone                                           |
+| `js/gallery.js`        | Galeria interna: salvamento automático, envio ao Fotos, visualizador e seleção                           |
+| `js/selection.js`      | Gestos de seleção estilo app Fotos (segurar, arrastar, rolagem na borda)                                 |
+| `js/media-store.js`    | Persistência das capturas no IndexedDB                                                                   |
+| `js/share.js`          | Envio ao app Fotos pela folha de compartilhar                                                            |
+| `js/lenses.js`         | Regras puras: nomes das lentes, ordem, atalhos de zoom, qualidades, espera entre tentativas              |
+| `js/qr.js`             | Leitura de QR em tempo real: captura reduzida, moldura e cartão de ações                                 |
+| `js/qr-worker.js`      | Decodifica o QR fora da thread principal                                                                 |
+| `js/qr-parse.js`       | Regras puras: identifica link, Wi-Fi, e-mail, telefone, contato ou texto                                 |
+| `js/vendor/jsQR.js`    | Decodificador de QR [jsQR](https://github.com/cozmo/jsQR) 1.4.0, licença Apache-2.0 (ver `jsQR.LICENSE`) |
+| `js/ui.js`             | Utilitários de interface: status, aviso, mensagem, confirmação                                           |
+| `js/log.js`            | Registro exibido no Diagnóstico                                                                          |
+| `js/prefs.js`          | Preferências no `localStorage`                                                                           |
+| `sw.js`                | Service worker: guarda o app para uso offline                                                            |
+| `manifest.webmanifest` | Instalação na Tela de Início                                                                             |
 
 ## Fluxo da câmera
 
@@ -43,6 +47,8 @@ flowchart TD
 - **A câmera não é desligada ao minimizar.** No modo Tela de Início, reabrir a câmera gera um novo pedido de permissão. Mantendo a câmera, o iOS só pausa a imagem.
 - **Salvamento automático na galeria interna, não no Fotos.** Um app web não pode gravar no Fotos sem a ação do usuário. A galeria no IndexedDB garante que nada se perde, e o envio ao Fotos é feito em lote.
 - **Vídeo a 1920×1440 na qualidade Máxima.** Codificar 4032×3024 em tempo real esquenta o aparelho, justamente o problema que o app tenta contornar.
+- **QR em ~3 quadros por segundo, numa imagem de no máximo 720 px, num Web Worker.** Ler todo quadro em resolução cheia esquentaria o aparelho. Onde existe `BarcodeDetector` nativo (Android), ele é usado no lugar do jsQR.
+- **Só http e https viram link.** Um QR com `javascript:` ou outro esquema aparece como texto, sem botão de abrir.
 - **Sem build.** Módulos ES nativos funcionam no Safari, e o service worker guarda arquivo por arquivo.
 
 ## Testes

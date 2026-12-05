@@ -11,7 +11,29 @@ export default defineConfig({
       args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
     },
   },
-  projects: [{ name: 'iphone-chromium', use: { ...devices['iPhone 14 Plus'], browserName: 'chromium' } }],
+  projects: [
+    {
+      name: 'iphone-chromium',
+      testIgnore: /qr\.spec/,
+      use: { ...devices['iPhone 14 Plus'], browserName: 'chromium' },
+    },
+    {
+      // Câmera simulada mostrando um QR code (tests/e2e/fixtures/qr-link.mjpeg)
+      name: 'qr',
+      testMatch: /qr\.spec/,
+      use: {
+        ...devices['iPhone 14 Plus'],
+        browserName: 'chromium',
+        launchOptions: {
+          args: [
+            '--use-fake-ui-for-media-stream',
+            '--use-fake-device-for-media-stream',
+            '--use-file-for-fake-video-capture=tests/e2e/fixtures/qr-link.mjpeg',
+          ],
+        },
+      },
+    },
+  ],
   webServer: {
     command: 'npx --yes http-server -p 4173 -c-1 -s .',
     port: 4173,
